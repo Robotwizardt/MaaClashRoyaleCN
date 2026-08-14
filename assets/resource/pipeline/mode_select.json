@@ -1,0 +1,96 @@
+{
+    "ModeSelect": {
+        "next": [
+            "ModeSelectTarget",
+            "[JumpBack]ModeSelectOpenMenu",
+            "[JumpBack]ModeSelectSwipeDown"
+        ],
+        "timeout": 18000
+    },
+    "ModeSelectOpenMenu": {
+        "recognition": "OCR",
+        "expected": [
+            "对战"
+        ],
+        "roi": [
+            250,
+            900,
+            220,
+            180
+        ],
+        "action": "Click",
+        "target": [
+            500,
+            900,
+            190,
+            210
+        ],
+        "post_delay": 500
+    },
+    "ModeSelectTarget": {
+        "recognition": "OCR",
+        "expected": [
+            "经典1对1"
+        ],
+        "roi": [
+            20,
+            340,
+            680,
+            940
+        ],
+        "action": "Click",
+        "pre_delay": 300,
+        "post_delay": 500,
+        "next": [
+            "ModeSelectSuccess"
+        ],
+        "timeout": 3000
+    },
+    "ModeSelectSwipeDown": {
+        "recognition": "OCR",
+        "expected": [
+            "游戏模式"
+        ],
+        "roi": [
+            250,
+            250,
+            220,
+            100
+        ],
+        "action": "Swipe",
+        "begin": [
+            360,
+            950
+        ],
+        "end": [
+            360,
+            650
+        ],
+        "duration": 600,
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                0,
+                340,
+                720,
+                940
+            ]
+        },
+        "post_delay": 200,
+        "max_hit": 5
+    },
+    "ModeSelectSuccess": {
+        "recognition": "OCR",
+        "expected": [
+            "对战"
+        ],
+        "roi": [
+            250,
+            900,
+            220,
+            180
+        ],
+        "action": "DoNothing",
+        "timeout": 5000
+    }
+}

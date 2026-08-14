@@ -1,0 +1,547 @@
+{
+    "interface_version": 2,
+    "name": "MaaClashRoyaleCN",
+    "description": "国服《皇室战争》MaaFramework 自动化项目。",
+    "contact": "",
+    "license": "MIT",
+    "welcome": "欢迎使用 MaaClashRoyaleCN！",
+    "github": "",
+    "version": "1.0.3",
+    "controller": [
+        {
+            "name": "安卓端",
+            "type": "Adb",
+            "display_short_side": 720
+        }
+    ],
+    "resource": [
+        {
+            "name": "国服",
+            "path": [
+                "./resource"
+            ]
+        }
+    ],
+    "agent": {
+        "child_exec": "C:/Users/admin/.pyenv/pyenv-win/versions/3.12.9/python.exe",
+        "child_args": [
+            "agent/main.py"
+        ]
+    },
+    "task": [
+        {
+            "name": "循环自动战斗",
+            "entry": "BattleLoop",
+            "description": "首次选择游戏模式，之后自动开战、下牌、确认结算并无限循环，直到手动停止任务。",
+            "option": [
+                "选择游戏模式",
+                "下牌时机",
+                "下牌模式"
+            ]
+        }
+    ],
+    "option": {
+        "选择游戏模式": {
+            "type": "select",
+            "description": "选择要切换到的游戏模式。限时模式名称和开放时间可能随赛季更新。",
+            "default_case": "经典1对1",
+            "cases": [
+                {
+                    "name": "皇室征程",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "皇室征程"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "合合奇兵",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "合合奇兵"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "混沌试炼（第3阶段）",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "混沌试炼（第3阶段）"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "经典1对1",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "经典1对1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "经典2对2",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "经典2对2"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "经典挑战",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "经典挑战"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "终极挑战",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "终极挑战"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "超级选卡挑战",
+                    "pipeline_override": {
+                        "ModeSelectTarget": {
+                            "expected": [
+                                "超级选卡挑战"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "KEN的选卡混沌试炼联赛",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action": "special_battle_loop"
+                        }
+                    }
+                }
+            ]
+        },
+        "下牌时机": {
+            "type": "select",
+            "description": "当当前圣水大于等于该费用时下牌。",
+            "default_case": "4费",
+            "cases": [
+                {
+                    "name": "1费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "1",
+                                "2",
+                                "3",
+                                "4",
+                                "5",
+                                "6",
+                                "7",
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "2",
+                                "3",
+                                "4",
+                                "5",
+                                "6",
+                                "7",
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "3",
+                                "4",
+                                "5",
+                                "6",
+                                "7",
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "4费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "4",
+                                "5",
+                                "6",
+                                "7",
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "5费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "5",
+                                "6",
+                                "7",
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "6费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "6",
+                                "7",
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "7费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "7",
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "8费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "8",
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "9费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "9",
+                                "10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "10费",
+                    "pipeline_override": {
+                        "BattleElixirReady": {
+                            "expected": [
+                                "10"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "下牌模式": {
+            "type": "select",
+            "description": "选择卡牌放置位置。坐标基于 720x1280 竖屏。",
+            "default_case": "随机下牌",
+            "cases": [
+                {
+                    "name": "随机下牌",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        975
+                                    ],
+                                    [
+                                        245,
+                                        975
+                                    ],
+                                    [
+                                        475,
+                                        975
+                                    ],
+                                    [
+                                        360,
+                                        665
+                                    ],
+                                    [
+                                        245,
+                                        675
+                                    ],
+                                    [
+                                        475,
+                                        675
+                                    ],
+                                    [
+                                        360,
+                                        820
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        975
+                                    ],
+                                    [
+                                        245,
+                                        975
+                                    ],
+                                    [
+                                        475,
+                                        975
+                                    ],
+                                    [
+                                        360,
+                                        665
+                                    ],
+                                    [
+                                        245,
+                                        675
+                                    ],
+                                    [
+                                        475,
+                                        675
+                                    ],
+                                    [
+                                        360,
+                                        820
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "沉底下牌",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        975
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        975
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "左路沉底",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        245,
+                                        975
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        245,
+                                        975
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "右路沉底",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        475,
+                                        975
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        475,
+                                        975
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "桥头下牌",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        665
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        665
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "左路桥头",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        245,
+                                        675
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        245,
+                                        675
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "右路桥头",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        475,
+                                        675
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        475,
+                                        675
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "中置下牌",
+                    "pipeline_override": {
+                        "BattleLoop": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        820
+                                    ]
+                                ]
+                            }
+                        },
+                        "BattleAuto": {
+                            "custom_action_param": {
+                                "deploy_positions": [
+                                    [
+                                        360,
+                                        820
+                                    ]
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

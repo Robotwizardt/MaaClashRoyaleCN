@@ -1,0 +1,274 @@
+{
+    "BattleLoop": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "battle_loop",
+        "custom_action_param": {
+            "card_slots": [
+                [
+                    225,
+                    1145
+                ],
+                [
+                    360,
+                    1145
+                ],
+                [
+                    505,
+                    1145
+                ],
+                [
+                    630,
+                    1145
+                ]
+            ],
+            "deploy_positions": [
+                [
+                    360,
+                    665
+                ]
+            ],
+            "max_battles": 0,
+            "max_rounds": 2000,
+            "max_battle_duration_ms": 420000,
+            "finish_check_interval": 4,
+            "select_to_deploy_delay_ms": 75,
+            "post_deploy_delay_ms": 100,
+            "max_reward_advances": 12,
+            "home_stability_delay_ms": 3000,
+            "ad_close_attempts": 2,
+            "ad_close_delay_ms": 300,
+            "state_retries": 3,
+            "retry_delay_ms": 1000,
+            "wait_interval_ms": 25
+        },
+        "timeout": 1000
+    },
+    "BattleAuto": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "battle_auto",
+        "custom_action_param": {
+            "card_slots": [
+                [
+                    225,
+                    1145
+                ],
+                [
+                    360,
+                    1145
+                ],
+                [
+                    505,
+                    1145
+                ],
+                [
+                    630,
+                    1145
+                ]
+            ],
+            "deploy_positions": [
+                [
+                    360,
+                    665
+                ]
+            ],
+            "max_rounds": 2000,
+            "max_battle_duration_ms": 420000,
+            "finish_check_interval": 4,
+            "select_to_deploy_delay_ms": 75,
+            "post_deploy_delay_ms": 100,
+            "wait_interval_ms": 25
+        },
+        "timeout": 1000
+    },
+    "BattleStart": {
+        "recognition": "OCR",
+        "expected": [
+            "对战"
+        ],
+        "roi": [
+            250,
+            900,
+            220,
+            180
+        ],
+        "action": "Click",
+        "target": [
+            360,
+            960
+        ],
+        "post_delay": 1000,
+        "timeout": 8000
+    },
+    "BattleInProgress": {
+        "recognition": "OCR",
+        "expected": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+        ],
+        "roi": [
+            195,
+            1208,
+            55,
+            40
+        ],
+        "action": "DoNothing",
+        "timeout": 60000,
+        "rate_limit": 500
+    },
+    "BattleElixirReady": {
+        "recognition": "OCR",
+        "expected": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+        ],
+        "roi": [
+            195,
+            1208,
+            55,
+            40
+        ],
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 250,
+        "rate_limit": 0
+    },
+    "BattlePlayCard": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "BattleSelectCard"
+        ],
+        "timeout": 3000
+    },
+    "BattleSelectCard": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            225,
+            1145
+        ],
+        "pre_delay": 0,
+        "post_delay": 75,
+        "next": [
+            "BattleDeployCard"
+        ]
+    },
+    "BattleDeployCard": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            665
+        ],
+        "pre_delay": 0,
+        "post_delay": 100
+    },
+    "BattleFinished": {
+        "recognition": "OCR",
+        "expected": [
+            "继续",
+            "退出",
+            "再来一局",
+            "战斗结束",
+            "再来一场",
+            "确定",
+            "胜利者",
+            "获胜者",
+            "胜利者！",
+            "获胜者！",
+            "战败者！",
+            "失败！",
+            "平局"
+        ],
+        "roi": [
+            0,
+            0,
+            720,
+            1280
+        ],
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 1000,
+        "rate_limit": 0
+    },
+    "BattleContinue": {
+        "recognition": "OCR",
+        "expected": [
+            "确定",
+            "继续"
+        ],
+        "roi": [
+            120,
+            850,
+            480,
+            400
+        ],
+        "action": "Click",
+        "post_delay": 300,
+        "timeout": 30000,
+        "rate_limit": 500
+    },
+    "BattleAdClose": {
+        "recognition": "OCR",
+        "expected": [
+            "关闭",
+            "关 闭",
+            "關閉",
+            "關 閉"
+        ],
+        "roi": [
+            0,
+            900,
+            720,
+            380
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "timeout": 500,
+        "rate_limit": 300
+    },
+    "BattleHomeReady": {
+        "recognition": "OCR",
+        "expected": [
+            "对战"
+        ],
+        "roi": [
+            250,
+            900,
+            220,
+            180
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "rate_limit": 500
+    },
+    "BattleRewardAdvance": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            650
+        ],
+        "post_delay": 500
+    }
+}
